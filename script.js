@@ -1294,6 +1294,25 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
   let swapping = false;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const armInline = (el) => {
+    el.muted = true;
+    el.defaultMuted = true;
+    el.loop = false;
+    el.playsInline = true;
+    el.setAttribute("playsinline", "");
+    el.setAttribute("webkit-playsinline", "");
+    el.setAttribute("muted", "");
+    el.removeAttribute("loop");
+  };
+  layers.forEach(armInline);
+
+  const kick = (el) => {
+    if (!el) return Promise.resolve();
+    armInline(el);
+    const play = el.play();
+    return play && play.catch ? play.catch(() => {}) : Promise.resolve();
+  };
+
   const stopPlayback = () => {
     layers.forEach((layer) => {
       layer.pause();
@@ -1323,6 +1342,11 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
     incoming.src = nextSrc;
   };
 
+  const keepGoing = () => {
+    if (reduceMotion.matches || document.hidden || swapping) return;
+    if (current.paused || current.ended) kick(current);
+  };
+
   const swap = async () => {
     if (swapping) return;
     swapping = true;
@@ -1333,11 +1357,16 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
       incoming.src = nextSrc;
     }
     await ready(incoming);
-    if (incoming.currentTime > 0.12) incoming.currentTime = 0.08;
+    if (incoming.currentTime > 0.12) {
+      try {
+        incoming.currentTime = 0.08;
+      } catch (err) {}
+    }
     try {
       await incoming.play();
     } catch (err) {
       swapping = false;
+      keepGoing();
       return;
     }
     incoming.classList.add("is-active");
@@ -1358,6 +1387,8 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
     return;
   }
 
+  kick(current);
+  window.setInterval(keepGoing, 1000);
   current.addEventListener("playing", preloadNext, { once: true });
 
   layers.forEach((layer) => {
@@ -1366,12 +1397,33 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
       if (layer.duration - layer.currentTime <= lead) swap();
     });
     layer.addEventListener("ended", () => {
-      if (layer === current) swap();
+      if (layer !== current) return;
+      if (!swapping) swap();
+      keepGoing();
+    });
+    layer.addEventListener("pause", () => {
+      if (layer === current && !swapping) keepGoing();
     });
   });
 
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) keepGoing();
+  });
+  window.addEventListener("pageshow", keepGoing);
+  window.addEventListener("focus", keepGoing);
+  stage.addEventListener("pointerdown", keepGoing);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) keepGoing();
+      },
+      { threshold: 0.05 }
+    ).observe(stage);
+  }
+
   reduceMotion.addEventListener("change", (event) => {
     if (event.matches) stopPlayback();
-    else current.play().catch(() => {});
+    else keepGoing();
   });
 })();

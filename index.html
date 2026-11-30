@@ -7,7 +7,7 @@
     <title data-i18n-page-title="home.pageTitle">Octavia Sirbu | Senior Product Designer</title>
     <script src="theme-init.js"></script>
     <script src="lang-init.js?v=3"></script>
-    <link rel="stylesheet" href="styles.css?v=vis-176" />
+    <link rel="stylesheet" href="styles.css?v=vis-214" />
   </head>
   <body class="page-home">
     <header class="site-header">
@@ -44,7 +44,29 @@
     </header>
 
     <main class="home-stack">
-      <section class="hero container stack-card is-front">
+      <section class="hero container stack-card is-front hero--video">
+        <div class="studio-hero__stage" data-studio-hero-video>
+          <video
+            class="studio-hero__video is-active"
+            muted
+            playsinline
+            webkit-playsinline
+            autoplay
+            preload="auto"
+            aria-hidden="true"
+          >
+            <source src="assets/studio/hero/01-desk-portrait.mp4" type="video/mp4" />
+          </video>
+          <video
+            class="studio-hero__video"
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
+          <div class="studio-hero__veil" aria-hidden="true"></div>
+        </div>
         <div class="hero-copy">
           <p class="tag" data-reveal data-reveal-hero data-i18n="home.tag">SENIOR PRODUCT DESIGNER</p>
           <h1 data-reveal data-reveal-hero data-i18n="home.hello">Hi! It's Octavia</h1>
@@ -53,22 +75,7 @@
           </p>
           <div class="hero-cta-row" data-reveal data-reveal-hero>
             <a class="btn hero-cta" href="cv.html" data-i18n="home.cta.cv">See full CV</a>
-            <a class="btn hero-cta-connect" href="work.html" data-i18n="home.cta.work">See projects</a>
-          </div>
-        </div>
-
-        <div class="hero-visual hero-visual--portrait" data-reveal data-reveal-hero>
-          <div class="portrait-frame">
-            <canvas class="hero-scramble" aria-hidden="true"></canvas>
-            <img
-              class="hero-portrait-img"
-              src="assets/octavia-portrait.png"
-              alt="Portrait of Octavia Sirbu"
-              width="800"
-              height="1000"
-              loading="eager"
-              decoding="async"
-            />
+            <a class="btn btn--secondary hero-cta-connect" href="work.html" data-i18n="home.cta.work">See projects</a>
           </div>
         </div>
       </section>
@@ -127,7 +134,7 @@
             <a class="home-bento__tile home-bento__tile--media home-bento__tile--cv photo-wash" href="cv.html">
               <img
                 class="home-bento__media-img"
-                src="assets/pictures/octavia-profile-cv.png"
+                src="assets/studio/about-portrait.jpg?v=7"
                 alt="Octavia Sirbu"
                 width="640"
                 height="800"
@@ -167,15 +174,23 @@
         </div>
       </section>
 
-      <section class="container section stack-card" data-reveal>
+      <section class="container section stack-card studio-work" data-reveal aria-labelledby="home-featured-heading">
         <div class="section-heading section-heading--texture">
-          <h2 data-i18n="home.featured">Highlighted Projects</h2>
+          <h2 id="home-featured-heading" data-i18n="home.featured">Highlighted Projects</h2>
           <a class="text-link text-link--animated" href="work.html" data-i18n="home.allProjects">See all projects</a>
         </div>
-        <div class="folder-shuffle paper-grid paper-grid--sheet" data-folder-shuffle>
-          <div class="folder-shuffle__stage">
-            <article class="project-card project-folder" data-folder>
-              <button type="button" class="project-folder__tab">Nabogo ApS</button>
+        <div class="studio-work__carousel" data-studio-work-carousel>
+          <button
+            type="button"
+            class="studio-work__arrow studio-work__arrow--prev"
+            data-studio-work-prev
+            aria-label="Previous projects"
+          >
+            &#8249;
+          </button>
+          <div class="studio-work__folders" tabindex="0" aria-label="Highlighted projects">
+            <article class="project-card project-folder">
+              <p class="studio-work__client project-folder__tab">Nabogo ApS</p>
               <a class="project-folder__sheet" href="nbg-designsystem.html">
                 <div class="project-folder__photo">
                   <div class="thumb thumb-nabogo-designsystem"></div>
@@ -194,8 +209,8 @@
                 </div>
               </a>
             </article>
-            <article class="project-card project-folder" data-folder>
-              <button type="button" class="project-folder__tab" title="University of Southern Denmark">SDU</button>
+            <article class="project-card project-folder">
+              <p class="studio-work__client project-folder__tab" title="University of Southern Denmark">SDU</p>
               <a class="project-folder__sheet" href="sdu-intranet-project.html">
                 <div class="project-folder__photo">
                   <div class="thumb thumb-sdu"></div>
@@ -213,8 +228,8 @@
                 </div>
               </a>
             </article>
-            <article class="project-card project-folder" data-folder>
-              <button type="button" class="project-folder__tab">Rotoy ApS</button>
+            <article class="project-card project-folder">
+              <p class="studio-work__client project-folder__tab">Rotoy ApS</p>
               <a class="project-folder__sheet" href="rotoy-project.html">
                 <div class="project-folder__photo">
                   <div class="thumb thumb-rotoy"></div>
@@ -233,6 +248,14 @@
               </a>
             </article>
           </div>
+          <button
+            type="button"
+            class="studio-work__arrow studio-work__arrow--next"
+            data-studio-work-next
+            aria-label="Next projects"
+          >
+            &#8250;
+          </button>
         </div>
       </section>
 
@@ -836,6 +859,8 @@
           >
             <p class="tag balloon-dog__eyebrow" data-i18n="balloon.found">You found me</p>
             <h2 class="section-title--center" data-balloon-contact-name>Octavia Sirbu</h2>
+            <div class="balloon-dog__contact">
+              <div class="balloon-dog__contact-copy">
             <p class="balloon-dog__role" data-balloon-contact-role data-i18n="balloon.role">Hit me up</p>
             <ul class="balloon-dog__links">
               <li style="--stagger: 0">
@@ -899,6 +924,16 @@
                 </a>
               </li>
             </ul>
+              </div>
+              <img
+                class="balloon-dog__portrait"
+                src="assets/studio/about-portrait.jpg?v=7"
+                alt="Octavia Sirbu"
+                width="480"
+                height="600"
+                decoding="async"
+              />
+            </div>
             <p class="balloon-dog__copy-feedback form-message" data-balloon-copy-feedback aria-live="polite"></p>
             <button type="button" class="balloon-dog__replay" data-balloon-replay data-i18n="balloon.again">
               Inflate again
@@ -961,6 +996,6 @@
     <script src="i18n-content.js?v=15"></script>
     <script src="balloon-dog.js?v=pump-stroke-2"></script>
     <script src="hero-scramble.js?v=scramble-7"></script>
-    <script src="script.js?v=motion-4"></script>
+    <script src="script.js?v=motion-13"></script>
   </body>
 </html>

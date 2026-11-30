@@ -7,7 +7,7 @@
     <title data-i18n-page-title="marina.pageTitle">An intuitive clean website for French teacher | Octavia Sirbu</title>
     <script src="theme-init.js"></script>
     <script src="lang-init.js?v=2"></script>
-    <link rel="stylesheet" href="styles.css?v=vis-193" />
+    <link rel="stylesheet" href="styles.css?v=vis-215" />
   </head>
   <body class="page-project">
     <header class="site-header">
@@ -249,21 +249,19 @@
           decoding="async"
         />
 
-        <h2 data-i18n="marina.cal.h2">Calendar with Google Calendar embed</h2>
+        <h2 data-i18n="marina.cal.h2">People book with Marina on her website</h2>
         <p data-i18n-html="marina.cal.p1html">
-          The intro meeting is free and should not require an account.
-          <strong>Building a full booking product would have been more than Marina needed, and harder to host. I embedded her public Google Calendar instead</strong>: month view on desktop, agenda on smaller screens, Europe
-          and Paris as the timezone, Romanian as the interface language.
+          People can now book an appointment with Marina themselves, on her website.
+          <strong>Before, every intro meant a back-and-forth on email and WhatsApp. Now she wastes no time on it.</strong>
         </p>
         <p data-i18n="marina.cal.p2">
-          The page copy is honest about the constraint. The calendar shows dates she publishes.
-          Students still write or email to start the conversation. That keeps availability in a
-          tool she already uses, and keeps the website from becoming a second calendar to maintain.
+          Students pick a day and a time on marinaguranda.fr. Marina sets her open hours once.
+          After that, the booking never comes back to her inbox or her phone.
         </p>
         <img
           class="article-image"
-          src="assets/projects/marina/marina-calendar.jpg?v=hq"
-          alt="Embedded Google Calendar month view for intro meetings, in Romanian"
+          src="assets/projects/marina/marina-calendar-book.jpg?v=hq"
+          alt="Booking calendar on Marina's website, where students choose a day themselves"
           loading="lazy"
           decoding="async"
         />
@@ -338,7 +336,7 @@
           <li data-i18n="marina.tech.2">Next.js, React, and TypeScript for pages, checkout, and the admin app.</li>
           <li data-i18n="marina.tech.3">Tailwind for the visual system taken from the Figma file.</li>
           <li data-i18n="marina.tech.4">Stripe Checkout for card payments, including Apple Pay and Google Pay where Stripe offers them.</li>
-          <li data-i18n="marina.tech.5">Google Calendar embed for published intro dates.</li>
+          <li data-i18n="marina.tech.5">A booking calendar on the website, so students reserve a time without email or WhatsApp.</li>
           <li data-i18n="marina.tech.6">FormSubmit for the contact form, without standing up a mail server.</li>
           <li data-i18n="marina.tech.7">Apache on hosting platform for the public site, with a static export and PHP only where payment needs a server.</li>
           <li data-i18n="marina.tech.8">Trello for the shared kanban board, timelines, and client updates.</li>
@@ -362,13 +360,13 @@
           </li>
         </ul>
         <p data-i18n="marina.con.p2">
-          I also chose not to collect cards on the site, not to invent a booking engine, and not to
-          put a shopping cart on the catalog. Each of those would have added accounts, more hosting
-          complexity, and more ways for a student to get stuck.
+          I also chose not to collect cards on the site and not to put a shopping cart on the catalog.
+          Booking stays on the website, so students reserve a time themselves and Marina wastes no
+          time on email and WhatsApp.
         </p>
         <aside class="project-takeaway">
           <p class="project-takeaway__label" data-i18n="proj.takeaway">Takeaway</p>
-          <p data-i18n="marina.t2">The site's job is to explain the offer, make payment feel safe, or nudge the user to take the first step and request a free consultation.</p>
+          <p data-i18n="marina.t2">The site's job is to explain the offer, make payment feel safe, or nudge the user to take the first step and request a free consultation. It also saves Marina time. People pick a timeslot themselves, and payments run on the site, so she no longer does either by hand.</p>
         </aside>
 
         <h2 data-i18n="proj.delivery">Delivery</h2>
@@ -535,10 +533,10 @@
 
     <script src="studio-shell.js?v=11"></script>
     <script src="i18n.js?v=24"></script>
-    <script src="i18n-da.js?v=14"></script>
-    <script src="i18n-ro.js?v=13"></script>
-    <script src="i18n-content.js?v=15"></script>
+    <script src="i18n-da.js?v=16"></script>
+    <script src="i18n-ro.js?v=15"></script>
+    <script src="i18n-content.js?v=17"></script>
     <script src="i18n-studio.js?v=42"></script>
-    <script src="script.js?v=motion-4"></script>
+    <script src="script.js?v=motion-12"></script>
   </body>
 </html>
