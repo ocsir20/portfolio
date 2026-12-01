@@ -24,7 +24,7 @@ const serviceProjectMap = {
   },
   "ux-metrics": {
     title: "Designing Onboardings that convert - Nabogo ApS",
-    desc: "Improving onboarding for Nabogo's app and raising the activation rate by 5%.",
+    desc: "Improving onboarding for Nabogo's app and raising the activation rate by 10%.",
     thumbClass: "thumb-nabogo-onboarding",
     href: "nbg-onboarding.html",
   },
@@ -1425,5 +1425,38 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
   reduceMotion.addEventListener("change", (event) => {
     if (event.matches) stopPlayback();
     else keepGoing();
+  });
+})();
+
+(function initDesignCompare() {
+  document.querySelectorAll("[data-ds-compare]").forEach((root) => {
+    const frame = root.querySelector(".ds-compare__frame");
+    const input = root.querySelector(".ds-compare__input");
+    if (!frame || !input) return;
+
+    const apply = (value) => {
+      const next = Math.min(100, Math.max(0, Number(value)));
+      frame.style.setProperty("--pos", next + "%");
+      input.value = String(Math.round(next));
+    };
+
+    const fromPointer = (event) => {
+      const rect = frame.getBoundingClientRect();
+      if (!rect.width) return;
+      apply(((event.clientX - rect.left) / rect.width) * 100);
+    };
+
+    apply(input.value || 52);
+
+    frame.addEventListener("pointerdown", (event) => {
+      if (event.target === input) return;
+      frame.setPointerCapture(event.pointerId);
+      fromPointer(event);
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (!frame.hasPointerCapture(event.pointerId)) return;
+      fromPointer(event);
+    });
+    input.addEventListener("input", () => apply(input.value));
   });
 })();
