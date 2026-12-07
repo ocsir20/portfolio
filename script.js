@@ -1200,13 +1200,19 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
   });
 })();
 
-/* Message field: Web Speech API dictation (https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API) */
+/* Message field: Web Speech API dictation.
+   Phones (especially iOS Safari) reject continuous recognition, so each tap
+   starts a fresh one-shot session and appends the phrase. */
 (function initSpeechMessage() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const buttons = document.querySelectorAll("[data-speech-target]");
   if (!buttons.length || !SpeechRecognition) return;
 
   const langMap = { en: "en-US", fr: "fr-FR", da: "da-DK", ro: "ro-RO" };
+  const ios =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const oneShot = ios || window.matchMedia("(pointer: coarse)").matches;
 
   const labelFor = (listening) => {
     const key = listening ? "contact.form.speech.stop" : "contact.form.speech.start";
@@ -1219,13 +1225,10 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
     if (!field) return;
 
     btn.hidden = false;
-    const recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
 
+    let recognition = null;
     let listening = false;
-    let committed = "";
+    let base = "";
 
     const setListening = (on) => {
       listening = on;
@@ -1234,34 +1237,49 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
       btn.setAttribute("aria-label", labelFor(on));
     };
 
-    recognition.addEventListener("start", () => setListening(true));
-    recognition.addEventListener("end", () => setListening(false));
-    recognition.addEventListener("error", () => setListening(false));
-    recognition.addEventListener("result", (event) => {
-      let finals = committed;
-      let interim = "";
+    const writeTranscript = (event) => {
+      let spoken = "";
       for (let i = 0; i < event.results.length; i += 1) {
         const piece = event.results[i][0].transcript.trim();
         if (!piece) continue;
-        if (event.results[i].isFinal) {
-          finals = finals ? finals + " " + piece : piece;
-        } else {
-          interim = interim ? interim + " " + piece : piece;
-        }
+        spoken = spoken ? spoken + " " + piece : piece;
       }
-      field.value = interim ? (finals ? finals + " " + interim : interim) : finals;
-      if (!interim) committed = finals;
-    });
+      field.value = base ? (spoken ? base + " " + spoken : base) : spoken;
+    };
+
+    const stop = () => {
+      if (!recognition) return;
+      try {
+        recognition.stop();
+      } catch (err) {
+        setListening(false);
+      }
+    };
 
     btn.addEventListener("click", (event) => {
       event.preventDefault();
       if (listening) {
-        recognition.stop();
+        stop();
         return;
       }
+
+      if (document.activeElement && document.activeElement !== btn) {
+        document.activeElement.blur();
+      }
+
       const htmlLang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+      recognition = new SpeechRecognition();
       recognition.lang = langMap[htmlLang] || "en-US";
-      committed = field.value.trim();
+      recognition.continuous = !oneShot;
+      recognition.interimResults = !oneShot;
+      recognition.maxAlternatives = 1;
+      base = field.value.trim();
+
+      recognition.addEventListener("start", () => setListening(true));
+      recognition.addEventListener("end", () => setListening(false));
+      recognition.addEventListener("error", () => setListening(false));
+      recognition.addEventListener("result", writeTranscript);
+
       try {
         recognition.start();
       } catch (err) {

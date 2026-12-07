@@ -2431,6 +2431,18 @@ html[data-theme="dark"] .blog-post-cover__note {
   border-top: 1px solid var(--border);
 }
 
+.blog-post__advice--studio {
+  display: none;
+}
+
+body.page-studio-shell .blog-post__advice--studio {
+  display: grid;
+}
+
+body.page-studio-shell .blog-post__advice--hire {
+  display: none;
+}
+
 .blog-post__advice-author {
   display: flex;
   flex-direction: column;
@@ -3437,11 +3449,6 @@ pre {
 .project-page-content--makerspace .project-makerspace-points {
   margin: 0 0 1.5rem;
   padding-left: 1.2rem;
-}
-
-.project-page-content--makerspace .project-makerspace-points--plain {
-  list-style: none;
-  padding-left: 0;
 }
 
 .project-page-content--makerspace .project-makerspace-points li {
@@ -5888,6 +5895,15 @@ html[data-theme="dark"] .contact-form select {
   height: 1.05rem;
 }
 
+@media (pointer: coarse) {
+  .speech-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    right: 0.45rem;
+    bottom: 0.45rem;
+  }
+}
+
 .speech-btn:hover,
 .speech-btn:focus-visible {
   background: var(--accent);
@@ -8294,7 +8310,6 @@ html[data-theme="dark"] .balloon-dog__link img {
   transition: color 0.28s ease;
 }
 
-.page-studio .site-header .nav-links a:hover,
 .page-studio .site-header .nav-links a.active {
   color: #ffffff;
   border-bottom-color: var(--accent);
@@ -8328,12 +8343,38 @@ html[data-theme="dark"] .balloon-dog__link img {
   color: #ffffff;
 }
 
-.page-studio .site-header.is-scrolled .nav-links a:hover,
 .page-studio .site-header.is-scrolled .nav-links a.active,
-.page-studio-shell .site-header .nav-links a:hover,
 .page-studio-shell .site-header .nav-links a.active {
   color: #ffffff;
   border-bottom-color: var(--studio-orange-on-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-studio .site-header .nav-links a:hover {
+    color: #ffffff;
+    border-bottom-color: var(--accent);
+  }
+
+  .page-studio .site-header.is-scrolled .nav-links a:hover,
+  .page-studio-shell .site-header .nav-links a:hover {
+    color: #ffffff;
+    border-bottom-color: var(--studio-orange-on-blue);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .page-studio .site-header .nav-links a:hover,
+  .page-studio .site-header.is-scrolled .nav-links a:hover,
+  .page-studio-shell .site-header .nav-links a:hover {
+    color: #ffffff;
+    border-bottom-color: transparent;
+  }
+
+  .page-studio .site-header .nav-links a.active:hover,
+  .page-studio .site-header.is-scrolled .nav-links a.active:hover,
+  .page-studio-shell .site-header .nav-links a.active:hover {
+    border-bottom-color: var(--studio-orange-on-blue);
+  }
 }
 
 .page-studio .site-header.is-scrolled .lang-toggle__trigger,
@@ -8730,11 +8771,14 @@ html[data-theme="dark"] .page-studio .studio-why {
 }
 
 .page-studio .studio-approach__slide img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
   object-fit: contain;
-  object-position: center;
+  object-position: center center;
   pointer-events: none;
 }
 
@@ -9794,11 +9838,12 @@ html[data-theme="dark"] body:not(.page-studio) .site-footer__linkedin:hover {
   .page-studio .studio-steps__nav {
     display: flex;
     grid-template-columns: none;
-    gap: 0.4rem;
+    align-items: stretch;
+    gap: 0.45rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
-    padding: 0.1rem 0 0.45rem;
+    padding: 0.35rem 0.1rem 0.55rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -9812,19 +9857,28 @@ html[data-theme="dark"] body:not(.page-studio) .site-footer__linkedin:hover {
   }
 
   .page-studio .studio-steps__tab {
-    flex: 0 0 auto;
-    min-width: 5.6rem;
-    max-width: 7.2rem;
+    flex: 0 0 6.85rem;
+    width: 6.85rem;
+    min-width: 6.85rem;
+    max-width: 6.85rem;
+    height: 7.35rem;
+    box-sizing: border-box;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    gap: 0.35rem;
-    padding: 0.45rem 0.4rem 0.55rem;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.35rem 0.5rem;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--surface);
     text-align: center;
     scroll-snap-align: start;
+  }
+
+  .page-studio .studio-steps__tab:hover,
+  .page-studio .studio-steps__tab:focus-visible,
+  .page-studio .studio-steps__tab.is-active .studio-steps__num {
+    transform: none;
   }
 
   .page-studio .studio-steps__label {
@@ -9862,6 +9916,36 @@ html[data-theme="dark"] body:not(.page-studio) .site-footer__linkedin:hover {
     grid-template-columns: 1fr;
   }
 
+  .page-studio .studio-approach__layout {
+    justify-items: center;
+  }
+
+  .page-studio .studio-approach__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .page-studio .studio-approach__copy h2,
+  .page-studio .studio-approach__copy .studio-lead {
+    max-width: 36rem;
+  }
+
+  .page-studio .studio-approach__list {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .page-studio .studio-approach__invest {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
   .page-studio .studio-quotes__grid {
     max-width: 22rem;
     margin: 0 auto;
@@ -9874,9 +9958,12 @@ html[data-theme="dark"] body:not(.page-studio) .site-footer__linkedin:hover {
   }
 
   .page-studio .studio-approach__photo {
-    min-height: 16rem;
-    max-height: 22rem;
-    aspect-ratio: 4 / 5;
+    width: min(100%, 22rem);
+    margin-inline: auto;
+    justify-self: center;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 688 / 1024;
   }
 
   .page-studio .studio-package {
@@ -10048,11 +10135,6 @@ html[data-theme="dark"] body:not(.page-studio) .site-footer__linkedin:hover {
   transition: transform 0.22s ease;
 }
 
-.page-studio .studio-steps__tab:hover,
-.page-studio .studio-steps__tab:focus-visible {
-  transform: translateY(-3px);
-}
-
 .page-studio .studio-steps__num {
   transition:
     background 0.22s ease,
@@ -10061,8 +10143,15 @@ html[data-theme="dark"] body:not(.page-studio) .site-footer__linkedin:hover {
     transform 0.22s ease;
 }
 
-.page-studio .studio-steps__tab.is-active .studio-steps__num {
-  transform: scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+  .page-studio .studio-steps__tab:hover,
+  .page-studio .studio-steps__tab:focus-visible {
+    transform: translateY(-3px);
+  }
+
+  .page-studio .studio-steps__tab.is-active .studio-steps__num {
+    transform: scale(1.08);
+  }
 }
 
 @keyframes motion-rise {
