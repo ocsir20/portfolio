@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://octaviasirbu.com/studio.html" />
     <script src="theme-init.js"></script>
     <script src="lang-init.js?v=3"></script>
-    <link rel="stylesheet" href="styles.css?v=vis-223" />
+    <link rel="stylesheet" href="styles.css?v=vis-224" />
   </head>
   <body class="page-studio">
     <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -366,8 +366,19 @@
         <div class="container">
         <h2 id="studio-quotes-heading" data-reveal><span data-i18n="studio.t.h">Good work starts with good collaboration</span></h2>
         <p class="intro studio-lead" data-i18n="studio.t.intro">What previous customers say about me</p>
-        <div class="studio-quotes__grid">
-          <article class="card quote quote-note" data-reveal data-reveal-stagger>
+        <div class="studio-quotes__scroller testimonials-carousel" data-testimonials-carousel>
+          <button
+            type="button"
+            class="testimonials-carousel__btn studio-quotes__arrow"
+            data-testimonials-prev
+            aria-label="Previous testimonials"
+            data-i18n-aria="studio.t.prev"
+          >
+            &#8249;
+          </button>
+          <div class="testimonials-carousel__viewport">
+            <div class="testimonials-carousel__track">
+          <article class="card quote quote-note testimonials-carousel__slide" data-reveal data-reveal-stagger>
             <p class="studio-quotes__project">Marina Guranda</p>
             <p class="quote__text" data-i18n="q.marina">
               "I want to thank Octavia 💛🙏 Thanks to her I have a website that truly suits me and in which I fully recognize myself. So I am extremely happy with the result. If you are looking for someone trustworthy, serious, creative, and passionate about her work, I recommend her with my eyes closed ✨ Thank you so much, Octavia, for everything you have done for me and for giving my project so much effort and care 🙏"
@@ -388,7 +399,7 @@
               </div>
             </footer>
           </article>
-          <article class="card quote quote-note" data-reveal data-reveal-stagger>
+          <article class="card quote quote-note testimonials-carousel__slide" data-reveal data-reveal-stagger>
             <p class="studio-quotes__project">Rotoy ApS</p>
             <p class="quote__text" data-i18n="q.chris">
               "Octavia brings strong product thinking, a clear UX vision, and is very effective at turning
@@ -412,7 +423,7 @@
               </div>
             </footer>
           </article>
-          <article class="card quote quote-note" data-reveal data-reveal-stagger>
+          <article class="card quote quote-note testimonials-carousel__slide" data-reveal data-reveal-stagger>
             <p class="studio-quotes__project">O'town Garage</p>
             <p class="quote__text" data-i18n="q.axel">
               "I no longer have to repeat the info from our website. Octavia created an end-to-end experience for people who wanted to know about the makerspace, so visitors can get familiar with the tools we have and come in with the right expectations. Today we can see what the different funnels bring, and what people are most curious about."
@@ -433,7 +444,7 @@
               </div>
             </footer>
           </article>
-          <article class="card quote quote-note" data-reveal data-reveal-stagger>
+          <article class="card quote quote-note testimonials-carousel__slide" data-reveal data-reveal-stagger>
             <p class="studio-quotes__project">University of Southern Denmark</p>
             <p class="quote__text" data-i18n="q.esben">
               "The project demonstrated Octavia's UX professional know-how regarding user
@@ -457,6 +468,17 @@
               </div>
             </footer>
           </article>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="testimonials-carousel__btn studio-quotes__arrow"
+            data-testimonials-next
+            aria-label="Next testimonials"
+            data-i18n-aria="studio.t.next"
+          >
+            &#8250;
+          </button>
         </div>
         </div>
       </section>
@@ -715,7 +737,7 @@
     <script src="i18n.js?v=25"></script>
     <script src="i18n-da.js?v=16"></script>
     <script src="i18n-ro.js?v=15"></script>
-    <script src="i18n-studio.js?v=50"></script>
+    <script src="i18n-studio.js?v=51"></script>
     <script src="script.js?v=motion-15"></script>
   </body>
 </html>

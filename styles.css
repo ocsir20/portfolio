@@ -9565,14 +9565,40 @@ html[data-theme="dark"] .page-studio .studio-quotes .quote-note .quote__role {
   color: var(--palette-slate);
 }
 
-.page-studio .studio-quotes__grid {
+.page-studio .studio-quotes__scroller {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  justify-content: center;
-  align-items: start;
-  gap: 1.85rem 1.6rem;
-  padding-top: 2.1rem;
-  overflow: visible;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.page-studio .studio-quotes .testimonials-carousel__viewport {
+  padding-top: 1.15rem;
+  padding-bottom: 0.35rem;
+}
+
+.page-studio .studio-quotes .testimonials-carousel__slide {
+  height: auto;
+}
+
+.page-studio .studio-quotes .quote-note,
+.page-studio .studio-quotes .quote-note:nth-child(even),
+.page-studio .studio-quotes .quote-note:nth-child(3n) {
+  transform: none;
+  height: 100%;
+}
+
+.page-studio .studio-quotes .testimonials-carousel__btn {
+  background: #fff;
+  color: var(--palette-blue);
+  border-color: transparent;
+}
+
+.page-studio .studio-quotes .testimonials-carousel__btn:hover:not(:disabled) {
+  background: var(--palette-cream);
+  color: var(--palette-blue-700);
+  border-color: transparent;
 }
 
 .page-studio .studio-quotes .card.quote {
