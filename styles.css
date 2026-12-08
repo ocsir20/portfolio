@@ -9601,6 +9601,29 @@ html[data-theme="dark"] .page-studio .studio-quotes .quote-note .quote__role {
   border-color: transparent;
 }
 
+@media (max-width: 700px) {
+  .page-studio .studio-quotes .quote-note {
+    padding: 1.25rem 0.95rem 1rem;
+  }
+
+  .page-studio .studio-quotes .quote__text {
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .page-studio .studio-quotes__project {
+    font-size: 0.68rem;
+  }
+
+  .page-studio .studio-quotes .quote__name {
+    font-size: 0.86rem;
+  }
+
+  .page-studio .studio-quotes .quote__role {
+    font-size: 0.74rem;
+  }
+}
+
 .page-studio .studio-quotes .card.quote {
   border-radius: 2px;
 }
