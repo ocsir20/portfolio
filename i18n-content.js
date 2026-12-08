@@ -736,6 +736,7 @@
       "role.nuala": "Chief Scientific Office at Walk With Path LLC",
       "role.emil": "Lead Software Engineer at Nabogo ApS",
       "role.adam": "Curator and license holder at TEDxOdense",
+      "role.marina": "French teacher",
       "q.esben": "\"The project demonstrated Octavia's UX professional know-how regarding user research (interviews and workshops), translating user insights, designing prototypes, and visual design. The resulting web intranet portal is today a widely accepted reference project at SDU among reserchers and staff.\"",
       "q.kasper": "\"Octavia is an excellent designer by trade, with a strong eye for detail, but what truly sets her apart is her product design leadership. She takes full ownership of complex initiatives and steers them safely from early discovery through design and implementation, always ensuring a smooth and well-aligned process.\"",
       "q.anja": "\"Octavia has a great eagerness to improve her skills and always aims to create the best solutions. She has been working with many stakeholders at Universal Robots and has built a strong network.\"",
@@ -745,7 +746,8 @@
       "q.christina": "\"I give my warmest recommendations for Octavia for her dedication and competences in driving a complex UX project across a large organization as the University of Southern Denmark. Octavia has demonstrated her UX-skills in both user research with interviews and workshops and in transforming user insights into prototypes and visual design.\"",
       "q.nuala": "\"Octavia worked in our team primarily on the prototyping of our app, for use in people with chronic conditions. She collaborated with engineer, strategist and myself to prototype an app that realised all our ideas, incorporating different stakeholders' input. Octavia is wonderfully creative and produces beautiful work.\"",
       "q.emil": "\"Working with Octavia set a new benchmark for what strong design collaboration looks like. As Lead Product Designer, she combined strong UI and UX expertise with exceptional collaborative skills, bringing together design, engineering, and stakeholders around a shared understanding. Any team would be fortunate to have her.\"",
-      "q.adam": "\"Octavia was a great addition to our Media Production teams at TEDxEAL and Factory of Imagination. Octavia brought her photography skills to our events, and captured the excitement of a live event perfectly. She was also a great volunteer and team member throughout the whole event.\""
+      "q.adam": "\"Octavia was a great addition to our Media Production teams at TEDxEAL and Factory of Imagination. Octavia brought her photography skills to our events, and captured the excitement of a live event perfectly. She was also a great volunteer and team member throughout the whole event.\"",
+      "q.marina": "\"I want to thank Octavia 💛🙏 Thanks to her I have a website that truly suits me and in which I fully recognize myself. So I am extremely happy with the result. If you are looking for someone trustworthy, serious, creative, and passionate about her work, I recommend her with my eyes closed ✨ Thank you so much, Octavia, for everything you have done for me and for giving my project so much effort and care 🙏\""
     },
     fr: {
       "home.trusted": "Ils m'ont fait confiance",
@@ -803,6 +805,7 @@
       "role.nuala": "Chief Scientific Office chez Walk With Path LLC",
       "role.emil": "Lead software engineer chez Nabogo ApS",
       "role.adam": "Curateur et titulaire de la licence TEDxOdense",
+      "role.marina": "Professeure de français",
       "q.esben": "\"Le projet a montré le savoir-faire UX d'Octavia : recherche utilisateur (entretiens et ateliers), traduction des insights, prototypes et design visuel. Le portail intranet qui en résulte est aujourd'hui une référence largement acceptée à SDU, parmi les chercheurs et le personnel.\"",
       "q.kasper": "\"Octavia est une excellente designer, avec un vrai œil pour le détail, mais ce qui la distingue, c'est son leadership en design produit. Elle prend en charge des initiatives complexes et les mène de la découverte au design et à l'implémentation, avec un process fluide et bien aligné.\"",
       "q.anja": "\"Octavia a une vraie envie de progresser et vise toujours les meilleures solutions. Elle a travaillé avec de nombreuses parties prenantes chez Universal Robots et s'est constitué un réseau solide.\"",
@@ -812,7 +815,8 @@
       "q.christina": "\"Je recommande chaleureusement Octavia pour son engagement et ses compétences sur un projet UX complexe, à l'échelle d'une grande organisation comme l'University of Southern Denmark. Elle a montré ses compétences UX en recherche (entretiens et ateliers) et en transformation des insights en prototypes et design visuel.\"",
       "q.nuala": "\"Octavia a surtout prototypé notre app, destinée aux personnes avec des maladies chroniques. Elle a collaboré avec un ingénieur, un stratège et moi pour un prototype qui rassemblait nos idées et les apports des parties prenantes. Elle est merveilleusement créative et produit un travail très beau.\"",
       "q.emil": "\"Travailler avec Octavia a redéfini ce qu'est une vraie collaboration design. En tant que lead product designer, elle a allié UX, UI et un talent rare pour réunir design, engineering et parties prenantes autour d'une compréhension partagée. Toute équipe aurait de la chance de l'avoir.\"",
-      "q.adam": "\"Octavia a été un vrai plus dans nos équipes Media Production à TEDxEAL et Factory of Imagination. Elle a apporté la photo à nos événements et a saisi l'énergie du live. Elle a aussi été une super volontaire et coéquipière tout au long de l'événement.\""
+      "q.adam": "\"Octavia a été un vrai plus dans nos équipes Media Production à TEDxEAL et Factory of Imagination. Elle a apporté la photo à nos événements et a saisi l'énergie du live. Elle a aussi été une super volontaire et coéquipière tout au long de l'événement.\"",
+      "q.marina": "\"Je tiens à remercier Octavia 💛🙏 Grâce à elle j'ai un site qui me correspond bien et dans lequel je me reconnais pleinement. Donc, je suis extrêmement contente du résultat. Si vous cherchez quelqu'un de confiance, sérieux, créatif et passionné par son travail, je vous la recommande les yeux fermés ✨ Merci infiniment Octavia pour tout ce que tu as fait pour moi et pour avoir donné à mon projet autant d'efforts et de soin 🙏\""
     }
   });
   i18n.apply();

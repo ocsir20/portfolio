@@ -394,6 +394,7 @@
       "role.nuala": "Chief Scientific Office la Walk With Path LLC",
       "role.emil": "Lead software engineer la Nabogo ApS",
       "role.adam": "Curator și deținător de licență TEDxOdense",
+      "role.marina": "Profesoară de franceză",
       "q.esben": "\"Proiectul a arătat competența UX a Octaviei: cercetare cu utilizatori (interviuri și workshop-uri), traducerea insight-urilor, prototipuri și design vizual. Portalul de intranet rezultat e astăzi un proiect de referință recunoscut la SDU, printre cercetători și personal.\"",
       "q.kasper": "\"Octavia e o designer excelentă, cu ochi pentru detaliu, dar ce o diferențiază e leadership-ul în product design. Își asumă inițiative complexe și le duce sigur de la discovery până la design și implementare, cu un proces fluid și bine aliniat.\"",
       "q.anja": "\"Octavia are un drive mare să-și dezvolte competențele și urmărește mereu cele mai bune soluții. A lucrat cu mulți stakeholderi la Universal Robots și și-a construit o rețea solidă.\"",
@@ -403,7 +404,8 @@
       "q.christina": "\"O recomand călduros pe Octavia pentru dedicarea și competențele ei într-un proiect UX complex, la scara unei organizații mari ca University of Southern Denmark. Și-a arătat competențele UX atât în cercetare (interviuri și workshop-uri), cât și în transformarea insight-urilor în prototipuri și design vizual.\"",
       "q.nuala": "\"Octavia a lucrat mai ales la prototipul app-ului nostru, pentru persoane cu afecțiuni cronice. A colaborat cu un inginer, un strateg și cu mine la un prototip care aduna ideile noastre și input-ul stakeholderilor. E minunat de creativă și livrează muncă frumoasă.\"",
       "q.emil": "\"Să lucrezi cu Octavia a resetat ce înseamnă o colaborare de design puternică. Ca lead product designer a combinat UX și UI cu un talent rar de a aduce împreună design, engineering și stakeholderi în jurul unei înțelegeri comune. Orice echipă ar fi norocoasă să o aibă.\"",
-      "q.adam": "\"Octavia a fost un plus real în echipele noastre de Media Production la TEDxEAL și Factory of Imagination. A adus fotografia la evenimente și a prins energia live. A fost și o voluntară și o colegă de echipă grozavă pe tot parcursul evenimentului.\""
+      "q.adam": "\"Octavia a fost un plus real în echipele noastre de Media Production la TEDxEAL și Factory of Imagination. A adus fotografia la evenimente și a prins energia live. A fost și o voluntară și o colegă de echipă grozavă pe tot parcursul evenimentului.\"",
+      "q.marina": "\"Țin să-i mulțumesc Octaviei 💛🙏 Datorită ei am un site care mi se potrivește și în care mă regăsesc pe deplin. Sunt extrem de mulțumită de rezultat. Dacă căutați pe cineva de încredere, serios, creativ și pasionat de munca lui, v-o recomand cu ochii închiși ✨ Mulțumesc din suflet, Octavia, pentru tot ce ai făcut pentru mine și pentru cât efort și grijă ai pus în proiectul meu 🙏\""
     }
   });
   i18n.apply();

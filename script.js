@@ -1201,8 +1201,8 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
 })();
 
 /* Message field: Web Speech API dictation.
-   Phones (especially iOS Safari) reject continuous recognition, so each tap
-   starts a fresh one-shot session and appends the phrase. */
+   On a phone the mic tap must start recognition immediately. iOS drops the
+   gesture if we blur the field first, and it often sends only interim text. */
 (function initSpeechMessage() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const buttons = document.querySelectorAll("[data-speech-target]");
@@ -1212,7 +1212,7 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
   const ios =
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const oneShot = ios || window.matchMedia("(pointer: coarse)").matches;
+  const mobile = ios || window.matchMedia("(pointer: coarse)").matches;
 
   const labelFor = (listening) => {
     const key = listening ? "contact.form.speech.stop" : "contact.form.speech.start";
@@ -1229,6 +1229,7 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
     let recognition = null;
     let listening = false;
     let base = "";
+    let fromTouch = false;
 
     const setListening = (on) => {
       listening = on;
@@ -1239,16 +1240,23 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
 
     const writeTranscript = (event) => {
       let spoken = "";
-      for (let i = 0; i < event.results.length; i += 1) {
-        const piece = event.results[i][0].transcript.trim();
+      const results = event.results;
+      if (!results) return;
+      for (let i = 0; i < results.length; i += 1) {
+        const alt = results[i] && results[i][0];
+        const piece = alt && alt.transcript ? alt.transcript.trim() : "";
         if (!piece) continue;
         spoken = spoken ? spoken + " " + piece : piece;
       }
-      field.value = base ? (spoken ? base + " " + spoken : base) : spoken;
+      if (!spoken) return;
+      field.value = base ? base + " " + spoken : spoken;
     };
 
     const stop = () => {
-      if (!recognition) return;
+      if (!recognition) {
+        setListening(false);
+        return;
+      }
       try {
         recognition.stop();
       } catch (err) {
@@ -1256,28 +1264,32 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
       }
     };
 
-    btn.addEventListener("click", (event) => {
-      event.preventDefault();
-      if (listening) {
-        stop();
-        return;
-      }
-
-      if (document.activeElement && document.activeElement !== btn) {
-        document.activeElement.blur();
-      }
-
+    const start = () => {
       const htmlLang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
       recognition = new SpeechRecognition();
       recognition.lang = langMap[htmlLang] || "en-US";
-      recognition.continuous = !oneShot;
-      recognition.interimResults = !oneShot;
-      recognition.maxAlternatives = 1;
+      recognition.continuous = !mobile;
+      recognition.interimResults = true;
       base = field.value.trim();
+
+      /* Android Chrome often stays silent until the mic permission exists.
+         Ask for it in this same tap, but do not wait: iOS only allows
+         recognition.start() while the tap is still the current gesture. */
+      if (!ios && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices
+          .getUserMedia({ audio: true })
+          .then((stream) => {
+            stream.getTracks().forEach((track) => track.stop());
+          })
+          .catch(() => {});
+      }
 
       recognition.addEventListener("start", () => setListening(true));
       recognition.addEventListener("end", () => setListening(false));
-      recognition.addEventListener("error", () => setListening(false));
+      recognition.addEventListener("error", (event) => {
+        if (event && event.error === "aborted") return;
+        setListening(false);
+      });
       recognition.addEventListener("result", writeTranscript);
 
       try {
@@ -1285,6 +1297,33 @@ document.querySelectorAll("[data-studio-work-carousel]").forEach((root) => {
       } catch (err) {
         setListening(false);
       }
+    };
+
+    const toggle = (event) => {
+      event.preventDefault();
+      if (listening) {
+        stop();
+        return;
+      }
+      start();
+    };
+
+    btn.addEventListener(
+      "touchend",
+      (event) => {
+        fromTouch = true;
+        toggle(event);
+      },
+      { passive: false }
+    );
+
+    btn.addEventListener("click", (event) => {
+      if (fromTouch) {
+        fromTouch = false;
+        event.preventDefault();
+        return;
+      }
+      toggle(event);
     });
   });
 })();

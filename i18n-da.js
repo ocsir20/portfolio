@@ -394,6 +394,7 @@
       "role.nuala": "Chief Scientific Office hos Walk With Path LLC",
       "role.emil": "Lead software engineer hos Nabogo ApS",
       "role.adam": "Kurator og licensholder hos TEDxOdense",
+      "role.marina": "Franskunderviser",
       "q.esben": "\"Projektet viste Octavias UX-faglighed inden for user research (interviews og workshops), oversættelse af indsigter, prototyper og visuelt design. Det resulterende intranet er i dag et anerkendt referenceprojekt på SDU blandt forskere og medarbejdere.\"",
       "q.kasper": "\"Octavia er en fremragende designer med et skarpt øje for detaljen, men det, der skiller hende ud, er hendes lederskab i produktdesign. Hun tager ejerskab for komplekse indsatser og styrer dem sikkert fra tidlig discovery gennem design og implementering, altid med en glat og velafstemt proces.\"",
       "q.anja": "\"Octavia har et stort drive for at udvikle sine kompetencer og sigter altid efter de bedste løsninger. Hun har arbejdet med mange stakeholders hos Universal Robots og bygget et stærkt netværk.\"",
@@ -403,7 +404,8 @@
       "q.christina": "\"Jeg giver Octavia mine varmeste anbefalinger for hendes engagement og kompetencer i at drive et komplekst UX-projekt på tværs af en stor organisation som University of Southern Denmark. Hun har vist sine UX-kompetencer både i research med interviews og workshops og i at omsætte indsigter til prototyper og visuelt design.\"",
       "q.nuala": "\"Octavia arbejdede primært med prototypen af vores app til mennesker med kroniske lidelser. Hun samarbejdede med ingeniør, strateg og mig om en prototype, der samlede vores idéer og input fra stakeholders. Octavia er vidunderligt kreativ og leverer smukt arbejde.\"",
       "q.emil": "\"At arbejde med Octavia satte en ny standard for, hvordan stærkt designsamarbejde ser ud. Som lead product designer kombinerede hun UX og UI med exceptionelle samarbejdsevner og samlede design, engineering og stakeholders om en fælles forståelse. Ethvert team ville være heldigt at have hende.\"",
-      "q.adam": "\"Octavia var et stort plus på vores Media Production-teams hos TEDxEAL og Factory of Imagination. Hun bragte fotografi til vores events og fangede energien i et live event. Hun var også en stærk frivillig og teammakker gennem hele eventet.\""
+      "q.adam": "\"Octavia var et stort plus på vores Media Production-teams hos TEDxEAL og Factory of Imagination. Hun bragte fotografi til vores events og fangede energien i et live event. Hun var også en stærk frivillig og teammakker gennem hele eventet.\"",
+      "q.marina": "\"Jeg vil gerne takke Octavia 💛🙏 Takket være hende har jeg et website, der passer godt til mig, og som jeg kan genkende mig selv i. Så jeg er utrolig glad for resultatet. Hvis du leder efter en, der er til at stole på, seriøs, kreativ og passioneret omkring sit arbejde, kan jeg anbefale hende med lukkede øjne ✨ Tusind tak, Octavia, for alt det du har gjort for mig, og for at give mit projekt så meget indsats og omtanke 🙏\""
     }
   });
   i18n.apply();

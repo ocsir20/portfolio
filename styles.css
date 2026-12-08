@@ -5886,7 +5886,9 @@ html[data-theme="dark"] .contact-form select {
   background: var(--palette-blue-50);
   color: var(--palette-blue);
   cursor: pointer;
-  z-index: 1;
+  z-index: 3;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
@@ -5896,6 +5898,12 @@ html[data-theme="dark"] .contact-form select {
 }
 
 @media (pointer: coarse) {
+  .contact-form__message-box textarea {
+    resize: none;
+    padding-right: 3.6rem;
+    padding-bottom: 3.6rem;
+  }
+
   .speech-btn {
     width: 2.75rem;
     height: 2.75rem;
